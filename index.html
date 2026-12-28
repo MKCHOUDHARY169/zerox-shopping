@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Zerox Shopping</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%23b7df2a%22/><text x=%2250%22 y=%2272%22 text-anchor=%22middle%22 font-size=%2268%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22%23111827%22>Z</text></svg>">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#"><span class="logo">Z</span> Zerox <small>SHOPPING</small></a>
+    <div class="search"><input id="search" placeholder="मोबाइल, इलेक्ट्रॉनिक्स और अधिक खोजें…"><button id="searchBtn">खोजें</button></div>
+    <button class="cart" id="cartBtn">🛒 कार्ट <b id="cartCount">0</b></button>
+  </header>
+  <nav><a href="#home">होम</a><a href="#products">सभी प्रोडक्ट</a><a href="#offers">ऑफर</a><a href="#footer">संपर्क</a></nav>
+  <main id="home">
+    <section class="hero">
+      <div><span class="pill">नई ऑनलाइन शॉपिंग</span><h1>आपकी पसंद,<br><em>आपके बजट में।</em></h1><p>मोबाइल, इलेक्ट्रॉनिक्स और रोज़मर्रा के शानदार प्रोडक्ट एक ही जगह।</p><a class="primary" href="#products">अभी खरीदें →</a></div>
+      <div class="hero-art"><div class="phone">Z</div><div class="orbit">ZER0X<br>DEALS</div></div>
+    </section>
+    <section class="section">
+      <div class="heading"><div><span class="eyebrow">SHOP BY CATEGORY</span><h2>कैटेगरी चुनें</h2></div></div>
+      <div class="cats">
+        <button data-cat="सभी" class="cat active">✨<span>सभी</span></button>
+        <button data-cat="मोबाइल" class="cat">📱<span>मोबाइल</span></button>
+        <button data-cat="इलेक्ट्रॉनिक्स" class="cat">🎧<span>इलेक्ट्रॉनिक्स</span></button>
+        <button data-cat="एक्सेसरीज़" class="cat">⌚<span>एक्सेसरीज़</span></button>
+        <button data-cat="कंप्यूटर" class="cat">💻<span>कंप्यूटर</span></button>
+      </div>
+    </section>
+    <section class="section" id="products">
+      <div class="heading"><div><span class="eyebrow">OUR COLLECTION</span><h2>लोकप्रिय प्रोडक्ट</h2></div><span class="muted" id="resultCount"></span></div>
+      <div class="products" id="productsGrid"></div>
+    </section>
+    <section class="offer" id="offers"><div><span class="eyebrow">ZER0X SPECIAL</span><h2>शानदार डील्स<br>जल्द आ रही हैं!</h2><p>नई लॉन्च और ऑफर्स के लिए जुड़े रहें।</p></div><div class="offer-icon">％</div></section>
+  </main>
+  <footer id="footer"><div class="brand"><span class="logo">Z</span> Zerox</div><p>आपकी भरोसेमंद ऑनलाइन शॉपिंग डेस्टिनेशन।</p><small>© 2026 Zerox Shopping. All rights reserved.</small></footer>
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head"><h2>आपका कार्ट</h2><button id="closeCart">✕</button></div>
+    <div id="cartItems"></div>
+    <div class="total"><span>कुल</span><b id="total">₹0</b></div>
+    <button class="primary checkout" id="checkout">ऑर्डर जारी रखें</button>
+  </aside>
+  <div class="checkout-modal" id="checkoutModal" aria-hidden="true">
+    <form class="checkout-form" id="orderForm">
+      <button type="button" class="modal-close" id="closeCheckout" aria-label="बंद करें">✕</button>
+      <span class="eyebrow">CASH ON DELIVERY</span>
+      <h2>डिलीवरी विवरण</h2>
+      <label>पूरा नाम<input name="name" required autocomplete="name"></label>
+      <label>मोबाइल नंबर<input name="phone" required inputmode="tel" pattern="[0-9 +()-]{10,15}" autocomplete="tel"></label>
+      <label>पूरा पता<textarea name="address" required rows="3" autocomplete="street-address"></textarea></label>
+      <div class="order-summary"><span>कुल भुगतान</span><b id="checkoutTotal">₹0</b></div>
+      <button class="primary checkout" type="submit">ऑर्डर कन्फर्म करें</button>
+    </form>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
